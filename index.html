@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeFlow | Cloud Native</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= DYNAMIC BACKGROUND COMPONENT ================= -->
+    <!-- These divs create the floating blurred color blobs in the background -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- ================= 1. LANDING PAGE COMPONENT ================= -->
+    <!-- This is the first screen the user sees when opening the app -->
+    <div id="landing-view" class="view active">
+        <div class="landing-container">
+            <!-- Top Navigation for Landing Page -->
+            <header class="landing-header slide-down">
+                <div class="logo">🕐 TimeFlow</div>
+                <div><span class="badge cloud-badge">✨ Cloud Native</span></div>
+            </header>
+
+            <!-- Hero Section: Main Headline and Call-to-Action Buttons -->
+            <main class="hero fade-in">
+                <h1 class="hero-title">Master your time.<br><span class="gradient-text">Anywhere.</span></h1>
+                <p class="hero-subtitle">A seamless task management experience, perfectly synced with the cloud.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-glow" onclick="switchView('app-view')">Launch App <span
+                            class="arrow">→</span></button>
+                    <button class="btn btn-secondary" onclick="showArchitecture()">Architecture</button>
+                </div>
+            </main>
+
+            <!-- Architecture Info Section (Hidden by default, shown when 'Architecture' button is clicked) -->
+            <section id="about" class="about-section" style="display: none;">
+                <h2 class="section-title">Why TimeFlow?</h2>
+                <div class="cards-grid">
+                    <div class="glass-card">
+                        <div class="card-icon">💻</div>
+                        <h3>Interactive SPA</h3>
+                        <p>A completely independent Single Page Application built for absolute speed and fluid
+                            interactions seamlessly.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">⚡</div>
+                        <h3>Lightning Fast</h3>
+                        <p>Enjoy blazing speed. Operations are optimized instantly in the UI with optimistic background
+                            data syncing.</p>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon">☁️</div>
+                        <h3>Cloud Ready</h3>
+                        <p>Presented using standard web architectures, allowing this demo project to instantly scale on
+                            AWS or Azure.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ================= 2. MAIN APPLICATION COMPONENT ================= -->
+    <!-- The core task management interface (hidden until 'Launch App' is clicked) -->
+    <div id="app-view" class="view">
+        <div class="container">
+            <!-- App Header: Shows Logo, Cloud Sync Status, and Current Date -->
+            <header class="header slide-down">
+                <div class="logo" onclick="switchView('landing-view')">🕐 TimeFlow</div>
+                <div class="header-right">
+                    <div class="cloud-status connected" id="cloud-status">☁️ Synced</div>
+                    <div class="date" id="current-date"></div>
+                </div>
+            </header>
+
+            <!-- Statistics Component: Shows progress ring and task counters (Total, Done, Pending) -->
+            <div class="stats-strip fade-in-delay-1">
+                <div class="progress-card" title="Task Completion Ring">
+                    <div class="circular-progress">
+                        <svg class="progress-ring">
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#10b981" />
+                                    <stop offset="100%" stop-color="#34d399" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-ring-circle-bg" cx="40" cy="40" r="32"></circle>
+                            <circle class="progress-ring-circle" id="progress-ring" cx="40" cy="40" r="32"
+                                stroke-dasharray="201.06" stroke-dashoffset="201.06"></circle>
+                        </svg>
+                        <div class="progress-text" id="progress-text">0%</div>
+                    </div>
+                </div>
+                <div class="stats-numbers">
+                    <div class="stat-card">
+                        <div class="stat-value gradient-text" id="stat-total">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value gradient-text-green" id="stat-completed">0</div>
+                        <div class="stat-label">Done</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value gradient-text-orange" id="stat-pending">0</div>
+                        <div class="stat-label">Pending</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task Creation Form Component: Inputs for title, date, time, and priority -->
+            <form class="add-task-form fade-in-delay-2" id="task-form">
+                <input type="text" id="task-title" placeholder="What do you need to do?" required>
+                <input type="date" id="task-date">
+                <input type="time" id="task-time">
+                <select id="task-priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Add Task</button>
+            </form>
+
+            <!-- Filtering Component: Buttons to toggle between All, Pending, and Completed tasks -->
+            <div class="filter-bar fade-in-delay-3">
+                <button class="filter-btn active" data-filter="All">All</button>
+                <button class="filter-btn" data-filter="Pending">Pending</button>
+                <button class="filter-btn" data-filter="Completed">Completed</button>
+            </div>
+
+            <!-- Task List Component: Where dynamic task items are injected by JavaScript -->
+            <ul class="task-list" id="task-list"></ul>
+
+            <footer class="footer">TimeFlow · Stay on schedule</footer>
+        </div>
+    </div>
+
+    <!-- ================= 3. UI FEEDBACK COMPONENT ================= -->
+    <!-- Toast Notification: Slides up from bottom right to show success messages -->
+    <div class="toast" id="toast"></div>
+
+    <!-- ================= 4. APPLICATION LOGIC (JAVASCRIPT) ================= -->
+    <script src="script.js"></script>
+</body>
+
+</html>
